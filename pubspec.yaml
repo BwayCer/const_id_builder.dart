@@ -1,6 +1,6 @@
 name: const_uniq_str_builder
 description: Random constant string builder applied to scenarios requiring IDs.
-version: 0.0.0
+version: 1.0.0
 repository: https://github.com/BwayCer/jaspr_builder.dart
 issue_tracker: https://github.com/BwayCer/jaspr_builder.dart/issues
 
