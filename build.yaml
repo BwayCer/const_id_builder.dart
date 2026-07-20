@@ -1,0 +1,7 @@
+builders:
+  uniq_str_builder:
+    import: "package:const_uniq_str_builder/builder.dart"
+    builder_factories: ["uniqstrBuilder"]
+    build_extensions: {".dart": [".uniqstr.g.dart"]}
+    auto_apply: dependents
+    build_to: source
