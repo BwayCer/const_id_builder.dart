@@ -159,9 +159,13 @@ class UniqstrBuilder implements Builder {
 
     for (final target in targets) {
       varBuffer.writeln(
-        "const ${target.declareName} = '${target.hashFormat}';\n"
-        "const ${target.declareName}Orig = '${target.hashName}';",
+        "const ${target.declareName} = '${target.hashFormat}';",
       );
+      if (target.declareNameAA != null) {
+        varBuffer.writeln(
+          "const ${target.declareNameAA} = '${target.hashName}';",
+        );
+      }
     }
 
     return '// GENERATED CODE - DO NOT MODIFY BY HAND\n\n'
@@ -184,6 +188,7 @@ class _GenerationTarget {
   late final String hashName;
   late final String hashFormat;
   final String declareName;
+  late final String? declareNameAA;
 
   _GenerationTarget(
     String fileId,
@@ -194,6 +199,10 @@ class _GenerationTarget {
     bool isNameAsPrefix,
     String separator,
   ) : declareName = symbolName {
+    this.declareNameAA = symbolName.endsWith('Aa')
+        ? '${symbolName.substring(0, symbolName.length - 2)}AA'
+        : null;
+
     final isPrivate = symbolName.startsWith('_');
     final pureName = isPrivate ? symbolName.substring(1) : symbolName;
 

@@ -5,3 +5,8 @@ builders:
     build_extensions: {".dart": [".uniqstr.g.dart"]}
     auto_apply: dependents
     build_to: source
+    # defaults:
+      # options:
+        # hash_length: 8
+        # is_randomized: true
+        # is_name_as_prefix: false

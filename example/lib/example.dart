@@ -21,19 +21,21 @@ class UniqCssName extends UniqStr {
 
 @UniqStr([#_uniqDefault])
 @UniqStr([#publicName, #_privateName], isNameAsPrefix: true)
+@UniqStr([#_keyAa], tmpl: 'Key:{}')
 const _defaultTxt = _uniqDefault; // ahgjvoex
 const _publicTxt = publicName; // publicNameAnDuvxrmwot
 const _privateTxt = _privateName; // privateNameAnDavqabkkm
+const _keyAaTxt = 'Aa: $_keyAa ($_keyAA)'; // Aa: Key:lruffqzs (lruffqzs)
 
-@UniqStr([#_repeat3], tmpl: 'ID:{}-{}-{}')
-@UniqCssId([#_cssId], isNameAsPrefix: true)
-@UniqCssName([#_cssName], isNameAsPrefix: true)
-const _formatTxt = '$_repeat3Orig: $_repeat3';
-// ypbqytxf: ID:ypbqytxf-ypbqytxf-ypbqytxf
-const _cssIdTxt = '$_cssIdOrig: $_cssId';
-// cssId-axmoqkeq: #cssId-axmoqkeq
-const _cssNameTxt = '$_cssNameOrig: $_cssName';
-// cssName-esasgkxf: .cssName-esasgkxf
+@UniqStr([#_repeat3Aa], tmpl: 'ID:{}-{}-{}')
+@UniqCssId([#_cssIdAa], isNameAsPrefix: true)
+@UniqCssName([#_cssNameAa], isNameAsPrefix: true)
+const _formatTxt = '$_repeat3AA: $_repeat3Aa';
+// vqjkssxi: ID:vqjkssxi-vqjkssxi-vqjkssxi
+const _cssIdTxt = '$_cssIdAA: $_cssIdAa';
+// cssIdAa-iumvkpkj: #cssIdAa-iumvkpkj
+const _cssNameTxt = '$_cssNameAA: $_cssNameAa';
+// cssNameAa-tpyvlqsl: .cssNameAa-tpyvlqsl
 
 @UniqStr([#_len3], hashLength: 3)
 @UniqStr([#_len9], hashLength: 9)
@@ -51,6 +53,7 @@ void main() {
       $_defaultTxt
       $_publicTxt
       $_privateTxt
+      $_keyAaTxt
     ModifyTmpl:
       $_formatTxt
       $_cssIdTxt
