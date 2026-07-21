@@ -155,17 +155,26 @@ class UniqstrBuilder implements Builder {
   }
 
   String _outputContent(String mainFileName, List<_GenerationTarget> targets) {
+    final mapBuffer = StringBuffer();
     final varBuffer = StringBuffer();
 
+    mapBuffer.writeln('const Map<String, String> _constUniqStrMap = {');
     for (final target in targets) {
+      mapBuffer.writeln("  '${target.hashFormat}': '${target.hashName}',");
       varBuffer.writeln(
-        "const ${target.declareName} = '${target.hashFormat}';\n"
-        "const ${target.declareName}Orig = '${target.hashName}';",
+        "const ${target.declareName} = _ConstUniqStr('${target.hashFormat}');",
       );
     }
+    mapBuffer.writeln('};');
 
     return '// GENERATED CODE - DO NOT MODIFY BY HAND\n\n'
         "part of '$mainFileName';\n"
+        '\n'
+        'extension type const _ConstUniqStr(String _raw) implements String {\n'
+        '  String get orig => _constUniqStrMap[_raw]!;\n'
+        '}\n'
+        '\n'
+        '${mapBuffer.toString()}'
         '\n'
         '${varBuffer.toString()}';
   }
