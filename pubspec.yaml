@@ -20,6 +20,7 @@ dependencies:
 
 dev_dependencies:
   build_test: ^3.5.16
+  # http: ^1.6.0
   lints: ^6.1.0
   path: ^1.9.1
   test: ^1.31.1
