@@ -1,0 +1,13 @@
+builders:
+  const_id_builder:
+    import: "package:const_id_builder/builder.dart"
+    builder_factories: ["constIdBuilder"]
+    build_extensions: {".dart": [".cid.g.dart"]}
+    auto_apply: dependents
+    build_to: source
+    # defaults:
+      # options:
+        # is_randomized: true
+        # name_prefix_separator: null
+        # format: "{9}"
+        # alphabet: "a-z"

@@ -1,0 +1,20 @@
+name: const_id_builder
+description: Random constant string builder applied to scenarios requiring IDs.
+version: 0.0.0
+repository: https://github.com/BwayCer/const_id_builder.dart
+issue_tracker: https://github.com/BwayCer/const_id_builder.dart/issues
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  analyzer: ^12.1.0
+  build: ^4.0.7
+  source_gen: ^4.2.3
+  xxh3: ^1.2.0
+
+dev_dependencies:
+  build_test: ^3.5.16
+  lints: ^6.1.0
+  path: ^1.9.1
+  test: ^1.31.1
